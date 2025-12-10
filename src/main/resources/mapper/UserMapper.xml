@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="org.sky.container.mapper.UserMapper">
+    <select id="listAll" resultType="org.sky.container.entity.User">
+        select *
+        from user;
+    </select>
+    <select id="getByPage" resultType="org.sky.container.entity.User">
+
+    </select>
+    <select id="findByPager" resultType="org.sky.container.entity.User">
+        select *
+        from user limit #{pageNum},#{pageSize};
+
+
+    </select>
+    <select id="count" resultType="java.lang.Long">
+        select count(1)
+        from user;
+    </select>
+    <select id="findByName" resultType="org.sky.container.entity.User">
+        SELECT * FROM user
+        WHERE 1
+        <if test="name != null and name != ''">
+            AND name LIKE CONCAT('%', #{name}, '%')
+        </if>
+
+
+    </select>
+</mapper>
